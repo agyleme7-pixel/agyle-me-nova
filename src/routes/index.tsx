@@ -12,43 +12,55 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  ShoppingBag,
+  ArrowUp,
+  Wrench,
+  Hammer,
+  Flame,
+  PenTool,
+  GraduationCap,
+  ShieldCheck,
+  Utensils,
+  Factory,
+  Building2,
+  HardHat,
+  Briefcase,
+  Hotel,
   Store,
+  Landmark,
   Truck,
-  Package,
-  LineChart,
-  Megaphone,
-  Sparkles,
-  Rocket,
-  Check,
-  Star,
-  MapPin,
+  Globe2,
+  Headphones,
+  ShoppingCart,
   Mail,
   Phone,
+  MapPin,
   MessageCircle,
-  Moon,
-  Sun,
-  ArrowUp,
+  Check,
   Menu,
   X,
 } from "lucide-react";
-import heroBoxes from "@/assets/hero-boxes.jpg";
-import dubaiSkyline from "@/assets/dubai-skyline.jpg";
+import heroTools from "@/assets/hero-tools.jpg";
+import indPower from "@/assets/industry-power.jpg";
+import indWelding from "@/assets/industry-welding.jpg";
+import indKitchen from "@/assets/industry-kitchen.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Agyle ME — Powering E-Commerce Growth Across the UAE" },
+      { title: "Agyle ME — UAE Distributor of Tools, Welding, Office & Home Brands" },
       {
         name: "description",
         content:
-          "Agyle ME helps brands scale on Amazon, Noon, Carrefour and leading UAE marketplaces through distribution, marketplace management and growth strategy.",
+          "Agyle Middle East General Trading LLC distributes Deli, ESAB, Tramontina, Delux and Super Deal across the UAE — power tools, welding, office supplies, kitchenware and industrial products.",
       },
-      { property: "og:title", content: "Agyle ME — Powering E-Commerce Growth Across the UAE" },
+      {
+        property: "og:title",
+        content: "Agyle ME — UAE Distributor of World-Class Tools & Industrial Brands",
+      },
       {
         property: "og:description",
         content:
-          "Distribution, marketplace management and growth for ambitious brands selling in the UAE.",
+          "Importer, wholesaler and marketplace seller of Deli, ESAB, Tramontina, Delux and Super Deal across the UAE and GCC.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -58,12 +70,13 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Agyle ME",
+          name: "Agyle Middle East General Trading LLC",
+          alternateName: "Agyle ME",
           url: "https://agyleme.com",
           description:
-            "UAE-based e-commerce distribution and marketplace management company.",
-          areaServed: "AE",
-          sameAs: [],
+            "UAE distributor, importer, wholesaler and marketplace seller of power tools, welding equipment, office supplies, kitchenware and industrial products.",
+          areaServed: ["AE", "GCC"],
+          brand: ["DELI", "ESAB", "TRAMONTINA", "DELUX", "SUPER DEAL"],
         }),
       },
     ],
@@ -71,18 +84,7 @@ export const Route = createFileRoute("/")({
   component: AgylePage,
 });
 
-/* ---------------- Theme toggle (local, optional dark) ---------------- */
-function useTheme() {
-  const [dark, setDark] = useState(true);
-  useEffect(() => {
-    const root = document.documentElement;
-    if (dark) root.classList.add("dark");
-    else root.classList.remove("dark");
-  }, [dark]);
-  return { dark, toggle: () => setDark((d) => !d) };
-}
-
-/* ---------------- Section wrapper ---------------- */
+/* ---------------- Helpers ---------------- */
 function Section({
   id,
   children,
@@ -101,15 +103,37 @@ function Section({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/40 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
-      <span className="size-1.5 rounded-full bg-accent" />
+    <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/40 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground backdrop-blur">
+      <span className="size-1.5 rounded-full bg-primary" />
       {children}
     </div>
   );
 }
 
+function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+  align = "center",
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  subtitle?: string;
+  align?: "center" | "left";
+}) {
+  return (
+    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-[3.5rem]">
+        {title}
+      </h2>
+      {subtitle && <p className="mt-5 text-lg text-muted-foreground">{subtitle}</p>}
+    </div>
+  );
+}
+
 /* ---------------- Navbar ---------------- */
-function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
+function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -120,10 +144,10 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   }, []);
 
   const links = [
-    { href: "#services", label: "Services" },
-    { href: "#why", label: "Why Agyle" },
-    { href: "#work", label: "Work" },
-    { href: "#process", label: "Process" },
+    { href: "#brands", label: "Brands" },
+    { href: "#categories", label: "Categories" },
+    { href: "#marketplaces", label: "Marketplaces" },
+    { href: "#industries", label: "Industries" },
     { href: "#contact", label: "Contact" },
   ];
 
@@ -139,16 +163,21 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div
           className={`flex items-center justify-between gap-6 rounded-2xl px-4 py-3 transition-all duration-300 ${
-            scrolled ? "glass shadow-elegant" : "bg-transparent"
+            scrolled ? "glass-dark shadow-elegant" : "bg-transparent"
           }`}
         >
-          <a href="#" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-elegant">
-              <span className="font-display text-sm font-bold">A</span>
+          <a href="#" className="flex items-center gap-2.5">
+            <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground shadow-elegant">
+              <span className="font-display text-base font-bold">A</span>
             </span>
-            <span className="font-display text-lg font-semibold tracking-tight">
-              Agyle<span className="text-accent">.</span>ME
-            </span>
+            <div className="leading-tight">
+              <div className="font-display text-base font-semibold tracking-wide">
+                AGYLE<span className="text-primary"> ME</span>
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                General Trading LLC
+              </div>
+            </div>
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -156,7 +185,7 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {l.label}
               </a>
@@ -164,21 +193,14 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              aria-label="Toggle theme"
-              onClick={onToggle}
-              className="hidden size-9 place-items-center rounded-lg border border-border/60 text-muted-foreground transition hover:bg-muted hover:text-foreground sm:grid"
-            >
-              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </button>
             <a
               href="#contact"
-              className="hidden items-center gap-1.5 rounded-lg bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-primary-foreground shadow-elegant transition hover:opacity-95 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-elegant transition hover:brightness-110 md:inline-flex"
             >
-              Get Started <ArrowRight className="size-4" />
+              Get a Quote <ArrowRight className="size-4" />
             </a>
             <button
-              className="grid size-9 place-items-center rounded-lg border border-border/60 md:hidden"
+              className="grid size-9 place-items-center rounded-md border border-border/60 md:hidden"
               onClick={() => setOpen((o) => !o)}
               aria-label="Menu"
             >
@@ -193,14 +215,14 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="glass mt-2 overflow-hidden rounded-2xl p-2 md:hidden"
+              className="glass-dark mt-2 overflow-hidden rounded-2xl p-2 md:hidden"
             >
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-foreground hover:bg-muted"
+                  className="block rounded-md px-3 py-2.5 text-sm text-foreground hover:bg-muted"
                 >
                   {l.label}
                 </a>
@@ -208,9 +230,9 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="mt-1 block rounded-lg bg-gradient-to-r from-primary to-accent px-3 py-2.5 text-center text-sm font-medium text-primary-foreground"
+                className="mt-1 block rounded-md bg-primary px-3 py-2.5 text-center text-sm font-semibold text-primary-foreground"
               >
-                Get Started
+                Get a Quote
               </a>
             </motion.div>
           )}
@@ -224,10 +246,10 @@ function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const imgY = useTransform(scrollYProgress, [0, 1], [0, 100]);
 
-  // Mouse follow glow
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 18 });
@@ -237,87 +259,81 @@ function Hero() {
     <section
       ref={ref}
       onMouseMove={(e) => {
-        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        mx.set(e.clientX - rect.left);
-        my.set(e.clientY - rect.top);
+        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        mx.set(e.clientX - r.left - r.width / 2);
+        my.set(e.clientY - r.top - r.height / 2);
       }}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background pt-28"
     >
-      {/* Background image */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
+      {/* Background */}
+      <motion.div style={{ y: imgY }} className="pointer-events-none absolute inset-0 -z-10">
         <img
-          src={heroBoxes}
+          src={heroTools}
           alt=""
-          className="size-full object-cover opacity-[0.55] dark:opacity-70"
+          className="size-full scale-110 object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
-        <div className="bg-grid absolute inset-0 opacity-[0.35]" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60" />
+        <div className="bg-grid absolute inset-0 opacity-[0.25]" />
+      </motion.div>
 
-      {/* Floating gradients */}
+      {/* Mouse glow */}
       <motion.div
         style={{ x: sx, y: sy }}
-        className="pointer-events-none absolute -top-20 left-1/2 -z-10 size-[520px] -translate-x-1/2 rounded-full bg-primary/30 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-[130px]"
       />
-      <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 size-[420px] rounded-full bg-accent/30 blur-[120px] animate-blob" />
-      <div className="pointer-events-none absolute -right-32 top-32 -z-10 size-[420px] rounded-full bg-primary/20 blur-[140px] animate-blob" />
+      <div className="pointer-events-none absolute -bottom-32 -left-20 -z-10 size-[420px] rounded-full bg-accent/25 blur-[120px] animate-blob" />
 
-      <motion.div
-        style={{ y, opacity }}
-        className="mx-auto w-full max-w-7xl px-6 lg:px-10"
-      >
+      <motion.div style={{ y, opacity }} className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-4xl"
         >
-          <div className="mb-6 flex items-center gap-2">
-            <Eyebrow>UAE E-Commerce Distribution & Marketplace Growth</Eyebrow>
-          </div>
+          <Eyebrow>UAE Distributor · Importer · Wholesaler</Eyebrow>
 
-          <h1 className="font-display text-[clamp(2.4rem,6vw,5.25rem)] font-semibold leading-[1.02] tracking-tight">
-            Powering{" "}
-            <span className="text-gradient">e-commerce growth</span>
-            <br className="hidden sm:block" /> across the UAE.
+          <h1 className="mt-6 font-display text-[clamp(2.4rem,6vw,5.5rem)] font-semibold leading-[1.02] tracking-tight">
+            Powering industries,{" "}
+            <span className="text-gradient">businesses & workspaces</span>{" "}
+            across the UAE.
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            We help ambitious brands scale on Amazon, Noon, Carrefour and the
-            region's leading marketplaces — through distribution, marketplace
-            management, logistics and conversion-grade strategy.
+            Trusted distributor of world-class tools, stationery, welding
+            solutions, office supplies and household products — from authorized
+            brands to retailers, dealers and marketplaces across the GCC.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
-              href="#contact"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3.5 text-base font-medium text-primary-foreground shadow-elegant transition hover:translate-y-[-1px] hover:shadow-[0_24px_60px_-20px_color-mix(in_oklch,var(--brand)_55%,transparent)]"
+              href="#categories"
+              className="group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground shadow-elegant transition hover:brightness-110"
             >
-              Get Started
+              Explore Products
               <ArrowRight className="size-4 transition group-hover:translate-x-1" />
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-xl border border-border/70 bg-background/60 px-6 py-3.5 text-base font-medium text-foreground backdrop-blur transition hover:bg-muted"
+              className="group inline-flex items-center gap-2 rounded-md border border-border/70 bg-background/60 px-6 py-3.5 text-base font-semibold text-foreground backdrop-blur transition hover:bg-muted"
             >
               Contact Us
               <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
 
-          {/* mini stat strip */}
-          <div className="mt-14 grid max-w-2xl grid-cols-3 gap-6">
-            {[
-              { k: "120+", v: "Brand partners" },
-              { k: "5★", v: "Account managers" },
-              { k: "24/7", v: "UAE operations" },
-            ].map((s) => (
-              <div key={s.v} className="border-l border-border/60 pl-4">
-                <div className="font-display text-2xl font-semibold sm:text-3xl">{s.k}</div>
-                <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-                  {s.v}
-                </div>
-              </div>
+          {/* Brand strip */}
+          <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-l-2 border-primary/70 pl-5">
+            <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+              Authorized brands
+            </span>
+            {["DELI", "ESAB", "TRAMONTINA", "DELUX", "SUPER DEAL"].map((b) => (
+              <span
+                key={b}
+                className="font-display text-sm font-bold tracking-[0.18em] text-foreground/85"
+              >
+                {b}
+              </span>
             ))}
           </div>
         </motion.div>
@@ -335,7 +351,7 @@ function Hero() {
           <motion.div
             animate={{ y: ["-100%", "100%"] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-accent to-transparent"
+            className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-primary to-transparent"
           />
         </div>
       </motion.div>
@@ -343,34 +359,7 @@ function Hero() {
   );
 }
 
-/* ---------------- Trusted By marquee ---------------- */
-const PARTNERS = ["amazon.ae", "noon", "Carrefour", "Sharaf DG", "LuLu", "talabat", "Mumzworld", "Ounass"];
-function TrustedBy() {
-  const row = [...PARTNERS, ...PARTNERS];
-  return (
-    <section className="relative border-y border-border/60 bg-background py-12">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <p className="mb-8 text-center text-xs uppercase tracking-[0.32em] text-muted-foreground">
-          Trusted across the UAE's leading marketplaces
-        </p>
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex w-max gap-16 animate-marquee">
-            {row.map((p, i) => (
-              <span
-                key={i}
-                className="font-display whitespace-nowrap text-2xl font-semibold text-muted-foreground/80 sm:text-3xl"
-              >
-                {p}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Counter ---------------- */
+/* ---------------- Company Overview / Counters ---------------- */
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -397,85 +386,261 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-function Stats() {
+function CompanyOverview() {
   const stats = [
-    { v: 120, s: "+", l: "Brands managed" },
-    { v: 48000, s: "+", l: "Products listed" },
-    { v: 2500000, s: "+", l: "Orders processed" },
-    { v: 18, s: "+", l: "Marketplace partners" },
+    { v: 12, s: "+", l: "Years in business" },
+    { v: 10, s: "+", l: "Product categories" },
+    { v: 5, s: "", l: "Brands represented" },
+    { v: 4, s: "", l: "Marketplaces live" },
+    { v: 250, s: "+", l: "Dealer network" },
   ];
   return (
-    <Section className="bg-background">
-      <div className="grid grid-cols-2 gap-6 rounded-3xl border border-border/60 bg-gradient-to-br from-muted/40 to-background p-8 sm:p-12 lg:grid-cols-4">
-        {stats.map((s, i) => (
-          <motion.div
-            key={s.l}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ delay: i * 0.08, duration: 0.6 }}
-            className="text-center sm:text-left"
-          >
-            <div className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-              <Counter to={s.v} suffix={s.s} />
-            </div>
-            <div className="mt-2 text-sm uppercase tracking-widest text-muted-foreground">
-              {s.l}
-            </div>
-          </motion.div>
-        ))}
+    <Section className="border-y border-border/40 bg-background">
+      <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_1.5fr]">
+        <div>
+          <Eyebrow>About Agyle ME</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            A UAE general trading company built around{" "}
+            <span className="text-gradient">trusted global brands</span>.
+          </h2>
+          <p className="mt-5 max-w-xl text-muted-foreground">
+            Agyle Middle East General Trading LLC imports, distributes and
+            supplies professional tools, welding equipment, office and school
+            supplies, kitchenware and industrial products to retailers, dealers,
+            wholesalers and online marketplaces across the UAE and GCC.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/60 bg-border/60 sm:grid-cols-3 lg:grid-cols-5">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.l}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.06, duration: 0.5 }}
+              className="bg-card p-6"
+            >
+              <div className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                <Counter to={s.v} suffix={s.s} />
+              </div>
+              <div className="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                {s.l}
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </Section>
   );
 }
 
-/* ---------------- Services ---------------- */
-const SERVICES = [
-  { icon: ShoppingBag, t: "Amazon Vendor Management", d: "End-to-end vendor central operations, chargebacks, and catalog health." },
-  { icon: Store, t: "Amazon Seller Management", d: "Account growth, FBA strategy, account health and reinstatement support." },
-  { icon: Package, t: "Noon Marketplace Management", d: "Listings, promotions, and partner manager relationships, handled." },
-  { icon: Truck, t: "E-commerce Distribution", d: "Authorized distribution across UAE retail and online channels." },
-  { icon: Rocket, t: "Fulfillment & Logistics", d: "Multi-warehouse storage, pick & pack, last-mile and returns." },
-  { icon: Sparkles, t: "Product Listing Optimization", d: "Conversion-grade A+ content, imagery, SEO and localization." },
-  { icon: Megaphone, t: "Advertising & PPC", d: "Sponsored Products, DSP, retail media — managed profitably." },
-  { icon: LineChart, t: "Brand Growth Strategy", d: "Forecasting, pricing, assortment and channel mix for UAE growth." },
+/* ---------------- Our Brands ---------------- */
+type Brand = {
+  name: string;
+  tagline: string;
+  products: string[];
+  blurb: string;
+  swatch: string; // tailwind gradient class string applied to a div
+};
+
+const BRANDS: Brand[] = [
+  {
+    name: "DELI",
+    tagline: "Global tools, office & stationery",
+    blurb:
+      "A global brand spanning power tools, hand tools, office supplies, school stationery, storage and safe boxes — engineered for professional and everyday use.",
+    products: [
+      "Power Tools",
+      "Hand Tools",
+      "Office Supplies",
+      "School Supplies",
+      "Stationery",
+      "Storage Products",
+      "Safe Boxes",
+    ],
+    swatch: "from-[#c83232] to-[#7a0f0f]",
+  },
+  {
+    name: "ESAB",
+    tagline: "Welding & cutting technology",
+    blurb:
+      "A globally trusted welding brand delivering welding machines, consumables and industrial welding solutions for fabrication, construction and manufacturing.",
+    products: ["Welding Machines", "Welding Consumables", "Industrial Welding Solutions"],
+    swatch: "from-[#ffd400] to-[#a67100]",
+  },
+  {
+    name: "TRAMONTINA",
+    tagline: "Kitchenware, cookware & tools",
+    blurb:
+      "An international brand offering professional cookware, kitchenware, BBQ products, garden tools and trade-grade hand tools, crafted to last.",
+    products: ["Kitchenware", "Cookware", "Garden Tools", "Professional Tools", "BBQ Products"],
+    swatch: "from-[#1e8e4a] to-[#0d3f23]",
+  },
+  {
+    name: "DELUX",
+    tagline: "Technology & office productivity",
+    blurb:
+      "Reliable technology accessories and office productivity products that keep modern workspaces running.",
+    products: ["Office Tech", "Productivity Accessories", "Workspace Essentials"],
+    swatch: "from-[#3b82f6] to-[#1e3a8a]",
+  },
+  {
+    name: "SUPER DEAL",
+    tagline: "Consumer & household",
+    blurb:
+      "An accessible consumer and household range designed for everyday families across the UAE.",
+    products: ["Household", "Daily Essentials", "Consumer Goods"],
+    swatch: "from-[#f97316] to-[#7c2d12]",
+  },
 ];
 
-function Services() {
+function BrandsSection() {
+  const [active, setActive] = useState(0);
+  const b = BRANDS[active];
   return (
-    <Section id="services" className="relative">
-      <div className="pointer-events-none absolute right-0 top-20 -z-10 size-[480px] rounded-full bg-primary/10 blur-[120px]" />
-      <div className="mx-auto max-w-3xl text-center">
-        <Eyebrow>What we do</Eyebrow>
-        <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
-          A full-stack growth team for{" "}
-          <span className="text-gradient">UAE marketplaces</span>.
-        </h2>
-        <p className="mt-5 text-lg text-muted-foreground">
-          Eight specialised services, one accountable team. Pick what you need —
-          or hand the whole channel to us.
-        </p>
-      </div>
+    <Section id="brands" className="relative">
+      <div className="pointer-events-none absolute right-0 top-10 -z-10 size-[480px] rounded-full bg-primary/10 blur-[130px]" />
+      <SectionHeader
+        eyebrow="Our brands"
+        title={
+          <>
+            World-class brands,{" "}
+            <span className="text-gradient">distributed locally</span>.
+          </>
+        }
+        subtitle="We're the UAE channel partner behind some of the most trusted names in tools, welding, office and home — bringing them to retailers, dealers and customers across the region."
+      />
 
-      <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s, i) => (
+      <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+        {/* Selector */}
+        <div className="space-y-2">
+          {BRANDS.map((br, i) => (
+            <button
+              key={br.name}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => setActive(i)}
+              className={`group flex w-full items-center justify-between rounded-xl border px-5 py-4 text-left transition-all ${
+                i === active
+                  ? "border-primary/70 bg-card shadow-elegant"
+                  : "border-border/60 bg-card/40 hover:border-border"
+              }`}
+            >
+              <div>
+                <div className="font-display text-xl font-bold tracking-[0.14em]">
+                  {br.name}
+                </div>
+                <div className="mt-0.5 text-sm text-muted-foreground">{br.tagline}</div>
+              </div>
+              <ArrowUpRight
+                className={`size-5 transition ${
+                  i === active ? "text-primary" : "text-muted-foreground"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+
+        {/* Showcase */}
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card p-8 sm:p-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={b.name}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
+              className="relative"
+            >
+              <div
+                className={`absolute -right-20 -top-20 size-72 rounded-full bg-gradient-to-br ${b.swatch} opacity-30 blur-3xl`}
+              />
+              <div className="flex items-center gap-3">
+                <span
+                  className={`grid h-12 items-center rounded-md bg-gradient-to-br px-4 font-display text-xl font-bold tracking-[0.2em] text-white shadow-elegant ${b.swatch}`}
+                >
+                  {b.name}
+                </span>
+                <span className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
+                  {b.tagline}
+                </span>
+              </div>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/90">
+                {b.blurb}
+              </p>
+
+              <div className="mt-8">
+                <div className="mb-3 text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                  Product range
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {b.products.map((p) => (
+                    <span
+                      key={p}
+                      className="rounded-md border border-border/70 bg-background/60 px-3 py-1.5 text-sm text-foreground/90"
+                    >
+                      {p}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <a
+                href="#contact"
+                className="mt-10 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+              >
+                Enquire about {b.name} <ArrowRight className="size-4" />
+              </a>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Product Categories ---------------- */
+const CATEGORIES = [
+  { icon: Wrench, t: "Power Tools", d: "Drills, grinders, saws and cordless platforms for trade and industry." },
+  { icon: Hammer, t: "Hand Tools", d: "Pliers, wrenches, screwdrivers and complete professional sets." },
+  { icon: Flame, t: "Welding Equipment", d: "Machines, consumables and PPE from ESAB for serious fabrication." },
+  { icon: PenTool, t: "Office Supplies", d: "Everything modern workspaces run on, from Deli and Delux." },
+  { icon: GraduationCap, t: "School & Stationery", d: "Stationery and school essentials, ready for back-to-school cycles." },
+  { icon: ShieldCheck, t: "Safe Boxes", d: "Home and commercial safes for secure storage of valuables and documents." },
+  { icon: Utensils, t: "Kitchen & Household", d: "Tramontina cookware, kitchenware, BBQ and everyday home products." },
+  { icon: Factory, t: "Industrial Products", d: "Storage, workshop and industrial supplies for plants and warehouses." },
+];
+
+function Categories() {
+  return (
+    <Section id="categories" className="relative">
+      <SectionHeader
+        eyebrow="Product categories"
+        title={
+          <>
+            Ten categories,{" "}
+            <span className="text-gradient">one trusted supplier</span>.
+          </>
+        }
+        subtitle="From the workshop floor to the office desk — we stock and supply the categories UAE businesses use every day."
+      />
+
+      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {CATEGORIES.map((c, i) => (
           <motion.div
-            key={s.t}
+            key={c.t}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: (i % 4) * 0.06, duration: 0.5 }}
-            className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-elegant"
+            className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-elegant"
           >
-            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/0 to-accent/0 opacity-0 transition-opacity duration-500 group-hover:from-primary/10 group-hover:to-accent/10 group-hover:opacity-100" />
-            <div className="mb-5 inline-grid size-11 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-elegant transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-110">
-              <s.icon className="size-5" />
+            <div className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-primary to-accent transition-transform duration-500 group-hover:scale-x-100" />
+            <div className="mb-5 inline-grid size-12 place-items-center rounded-md bg-gradient-to-br from-primary/20 to-accent/20 text-primary ring-1 ring-primary/30 transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-110">
+              <c.icon className="size-5" />
             </div>
-            <h3 className="font-display text-lg font-semibold">{s.t}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-            <div className="mt-5 flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
-              Learn more <ArrowRight className="size-3.5" />
-            </div>
+            <h3 className="font-display text-lg font-semibold">{c.t}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.d}</p>
           </motion.div>
         ))}
       </div>
@@ -483,240 +648,293 @@ function Services() {
   );
 }
 
-/* ---------------- Why Choose Timeline ---------------- */
-const WHY = [
-  { t: "Marketplace experts", d: "A decade of category, search and merchandising expertise across UAE platforms." },
-  { t: "UAE distribution network", d: "Authorized routes into major retail, grocery and online channels." },
-  { t: "Dedicated account managers", d: "Named owners on your business — not a shared inbox." },
-  { t: "Fast inventory movement", d: "Sell-through optimisation and weekly replenishment cycles." },
-  { t: "Data-driven decisions", d: "Pricing, ads and assortment guided by daily marketplace signals." },
-  { t: "Real-time reporting", d: "Live dashboards covering revenue, ad spend, returns and stock cover." },
+/* ---------------- Marketplaces ---------------- */
+const MARKETPLACES = [
+  { name: "Amazon UAE", note: "Multi-brand storefront" },
+  { name: "Noon", note: "Featured seller" },
+  { name: "Trendyol", note: "Cross-border catalog" },
+  { name: "Carrefour Marketplace", note: "Retail + online" },
 ];
 
-function WhyChoose() {
+function Marketplaces() {
   return (
-    <Section id="why" className="relative">
-      <div className="grid items-start gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5 lg:sticky lg:top-32">
-          <Eyebrow>Why Agyle ME</Eyebrow>
-          <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            Built like an in-house team, run like a growth lab.
-          </h2>
-          <p className="mt-5 text-lg text-muted-foreground">
-            We take ownership of the channel — from P&L to PPC. Here's what
-            partner brands rely on us for.
-          </p>
-        </div>
+    <Section id="marketplaces" className="relative">
+      <div className="pointer-events-none absolute -left-20 top-20 -z-10 size-[420px] rounded-full bg-primary/10 blur-[120px]" />
+      <SectionHeader
+        eyebrow="Marketplace presence"
+        title={
+          <>
+            Available across leading{" "}
+            <span className="text-gradient">online marketplaces</span>.
+          </>
+        }
+        subtitle="Beyond traditional distribution, our catalog is live across the UAE's largest e-commerce platforms — making our brands instantly reachable for households and businesses."
+      />
 
-        <div className="relative lg:col-span-7">
-          <div className="absolute bottom-0 left-[15px] top-0 w-px bg-gradient-to-b from-transparent via-border to-transparent" />
-          <ol className="space-y-8">
-            {WHY.map((w, i) => (
-              <motion.li
-                key={w.t}
-                initial={{ opacity: 0, x: 24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ delay: i * 0.06, duration: 0.5 }}
-                className="relative pl-12"
-              >
-                <span className="absolute left-0 top-1 grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-elegant">
-                  <Check className="size-4" />
-                </span>
-                <h3 className="font-display text-xl font-semibold">{w.t}</h3>
-                <p className="mt-1.5 text-muted-foreground">{w.d}</p>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-/* ---------------- Success Stories ---------------- */
-function MiniBar({ delay = 0, height }: { delay?: number; height: number }) {
-  return (
-    <motion.div
-      initial={{ height: 0 }}
-      whileInView={{ height }}
-      viewport={{ once: true }}
-      transition={{ delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="w-3 rounded-t-sm bg-gradient-to-t from-primary to-accent sm:w-4"
-    />
-  );
-}
-
-function StoryCard({
-  brand,
-  metric,
-  label,
-  bars,
-  delta,
-}: {
-  brand: string;
-  metric: string;
-  label: string;
-  bars: number[];
-  delta: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6 }}
-      className="relative overflow-hidden rounded-3xl border border-border/60 bg-card p-6 shadow-elegant"
-    >
-      <div className="flex items-center justify-between">
-        <div className="text-sm text-muted-foreground">{brand}</div>
-        <div className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
-          {delta}
-        </div>
-      </div>
-      <div className="mt-4">
-        <div className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          {metric}
-        </div>
-        <div className="mt-1 text-sm text-muted-foreground">{label}</div>
-      </div>
-      <div className="mt-6 flex h-32 items-end gap-2">
-        {bars.map((h, i) => (
-          <MiniBar key={i} delay={i * 0.05} height={h} />
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {MARKETPLACES.map((m, i) => (
+          <motion.div
+            key={m.name}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ delay: i * 0.06, duration: 0.5 }}
+            className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-7 transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-elegant"
+          >
+            <div className="mb-6 grid size-11 place-items-center rounded-md bg-primary/10 text-primary ring-1 ring-primary/30">
+              <ShoppingCart className="size-5" />
+            </div>
+            <div className="font-display text-xl font-semibold tracking-tight">{m.name}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{m.note}</div>
+            <div className="mt-6 flex items-center gap-1.5 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+              View storefront <ArrowUpRight className="size-3.5" />
+            </div>
+          </motion.div>
         ))}
       </div>
-    </motion.div>
-  );
-}
 
-function SuccessStories() {
-  return (
-    <Section id="work" className="relative bg-gradient-to-b from-background via-muted/30 to-background">
-      <div className="mx-auto max-w-3xl text-center">
-        <Eyebrow>Proof, not promises</Eyebrow>
-        <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          Outcomes our partners measure in quarters, not years.
-        </h2>
-      </div>
-
-      <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <StoryCard
-          brand="Personal Care brand"
-          metric="+312%"
-          label="Revenue growth, 12 months"
-          delta="YoY"
-          bars={[24, 38, 32, 56, 48, 72, 88, 104, 92, 118, 124, 132]}
-        />
-        <StoryCard
-          brand="Home & Living"
-          metric="-41%"
-          label="Days of inventory on hand"
-          delta="QoQ"
-          bars={[120, 112, 108, 96, 92, 84, 78, 70, 66, 62, 58, 52]}
-        />
-        <StoryCard
-          brand="Electronics"
-          metric="+2.8x"
-          label="Conversion rate on Amazon"
-          delta="L90D"
-          bars={[18, 22, 26, 30, 38, 46, 54, 60, 68, 78, 86, 94]}
-        />
-        <StoryCard
-          brand="Beauty"
-          metric="#1"
-          label="Category ranking on Noon"
-          delta="Top 1%"
-          bars={[40, 44, 56, 62, 68, 74, 84, 92, 96, 104, 116, 128]}
-        />
-      </div>
-    </Section>
-  );
-}
-
-/* ---------------- Process Horizontal Scroll ---------------- */
-const STEPS = [
-  { n: "01", t: "Consultation", d: "Channel audit, P&L review and goal alignment." },
-  { n: "02", t: "Analysis", d: "Category, competitor and search demand deep-dive." },
-  { n: "03", t: "Strategy", d: "Pricing, assortment, content and media roadmap." },
-  { n: "04", t: "Execution", d: "Listings live, ads launched, distribution flowing." },
-  { n: "05", t: "Optimisation", d: "Weekly tests on creative, bids and merchandising." },
-  { n: "06", t: "Scale", d: "Expand SKUs, channels and markets profitably." },
-];
-
-function Process() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-66%"]);
-
-  return (
-    <section id="process" ref={ref} className="relative h-[320vh] bg-background">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="bg-dot absolute inset-0 opacity-30" />
-          <div className="absolute -top-32 left-1/3 size-[400px] rounded-full bg-primary/20 blur-[120px]" />
-          <div className="absolute bottom-0 right-1/3 size-[400px] rounded-full bg-accent/20 blur-[120px]" />
-        </div>
-
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <div className="mb-10 max-w-2xl">
-            <Eyebrow>How we work</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-              A six-step operating system for growth.
-            </h2>
+      <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border/60 bg-border/60 sm:grid-cols-3">
+        {[
+          { k: "48,000+", v: "SKUs listed online" },
+          { k: "GCC-wide", v: "Cross-border fulfillment" },
+          { k: "24/7", v: "Marketplace operations" },
+        ].map((s) => (
+          <div key={s.v} className="bg-card p-6">
+            <div className="font-display text-2xl font-semibold sm:text-3xl">{s.k}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {s.v}
+            </div>
           </div>
-
-          <motion.div style={{ x }} className="flex gap-6 will-change-transform">
-            {STEPS.map((s) => (
-              <div
-                key={s.n}
-                className="relative w-[80vw] shrink-0 rounded-3xl border border-border/60 bg-card p-8 shadow-elegant sm:w-[520px]"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="font-display text-6xl font-semibold text-gradient">
-                    {s.n}
-                  </span>
-                  <span className="rounded-full border border-border/60 px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground">
-                    Step
-                  </span>
-                </div>
-                <h3 className="mt-8 font-display text-3xl font-semibold">{s.t}</h3>
-                <p className="mt-3 max-w-md text-muted-foreground">{s.d}</p>
-                <div className="mt-10 h-px w-full bg-gradient-to-r from-border via-accent/40 to-transparent" />
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
-/* ---------------- Brands grid ---------------- */
-const BRANDS = ["Aurelia", "Northbeam", "Saffron", "Lumen", "Voltai", "Atlas Co.", "Maris", "Kavi", "Orbit", "Pearl", "Nest", "Vela"];
-function Brands() {
+/* ---------------- Why Agyle ME ---------------- */
+const WHY = [
+  { icon: ShieldCheck, t: "Trusted UAE distributor", d: "A licensed UAE general trading company with a clean compliance record." },
+  { icon: Globe2, t: "Global brand partnerships", d: "Authorized partner for DELI, ESAB, TRAMONTINA, DELUX and SUPER DEAL." },
+  { icon: Truck, t: "Fast delivery network", d: "Same-day and next-day distribution across the Emirates and GCC." },
+  { icon: Store, t: "Wholesale & retail supply", d: "From single pallets to full container loads — and direct to retail shelves." },
+  { icon: Headphones, t: "Dedicated customer support", d: "Account managers and technical product support, not call-center scripts." },
+  { icon: ShoppingCart, t: "Marketplace availability", d: "Live on Amazon UAE, Noon, Trendyol and Carrefour Marketplace." },
+];
+
+function WhySection() {
   return (
     <Section className="relative">
-      <div className="mx-auto max-w-3xl text-center">
-        <Eyebrow>Brands we partner with</Eyebrow>
-        <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-          From challengers to category leaders.
-        </h2>
+      <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]">
+        <div className="lg:sticky lg:top-32">
+          <Eyebrow>Why Agyle ME</Eyebrow>
+          <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            A distribution partner built for the long term.
+          </h2>
+          <p className="mt-5 text-muted-foreground">
+            Our customers come back because the inventory is real, the pricing
+            is consistent and the people answering your call know the products.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {WHY.map((w, i) => (
+            <motion.div
+              key={w.t}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.05, duration: 0.5 }}
+              className="rounded-2xl border border-border/60 bg-card p-6"
+            >
+              <div className="mb-4 grid size-10 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/30">
+                <w.icon className="size-5" />
+              </div>
+              <h3 className="font-display text-lg font-semibold">{w.t}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{w.d}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
-      <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {BRANDS.map((b, i) => (
+    </Section>
+  );
+}
+
+/* ---------------- Industries ---------------- */
+const INDUSTRIES = [
+  { icon: HardHat, t: "Construction" },
+  { icon: Factory, t: "Manufacturing" },
+  { icon: Wrench, t: "Industrial" },
+  { icon: GraduationCap, t: "Education" },
+  { icon: Briefcase, t: "Corporate Offices" },
+  { icon: Hotel, t: "Hospitality" },
+  { icon: Store, t: "Retail" },
+  { icon: Landmark, t: "Government" },
+];
+
+function Industries() {
+  return (
+    <Section id="industries" className="relative bg-gradient-to-b from-background via-muted/20 to-background">
+      <SectionHeader
+        eyebrow="Industries we serve"
+        title={
+          <>
+            From job sites to{" "}
+            <span className="text-gradient">government corridors</span>.
+          </>
+        }
+        subtitle="The breadth of our catalog means a single procurement contact for everything from welding rods to office paper."
+      />
+
+      <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {INDUSTRIES.map((ind, i) => (
           <motion.div
-            key={b}
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            key={ind.t}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: (i % 4) * 0.05, duration: 0.45 }}
+            className="group relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition hover:-translate-y-1 hover:border-primary/50 hover:shadow-elegant"
+          >
+            <span className="grid size-12 place-items-center rounded-md bg-primary/15 text-primary ring-1 ring-primary/30 transition group-hover:bg-primary group-hover:text-primary-foreground">
+              <ind.icon className="size-5" />
+            </span>
+            <div className="font-display text-lg font-semibold tracking-tight">{ind.t}</div>
+            <ArrowUpRight className="absolute right-5 top-5 size-4 text-muted-foreground transition group-hover:text-primary" />
+          </motion.div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Featured Products slider ---------------- */
+type Product = {
+  brand: string;
+  name: string;
+  category: string;
+  image: string;
+};
+const PRODUCTS: Product[] = [
+  { brand: "DELI", name: "Cordless Impact Drill", category: "Power Tools", image: heroTools },
+  { brand: "DELI", name: "Electronic Safe Box", category: "Safe Boxes", image: heroTools },
+  { brand: "ESAB", name: "MIG Welding Machine", category: "Welding", image: indWelding },
+  { brand: "TRAMONTINA", name: "Stainless Cookware Set", category: "Kitchen", image: indKitchen },
+  { brand: "DELI", name: "Premium Office Stationery", category: "Office Supplies", image: indPower },
+  { brand: "DELUX", name: "Workspace Tech Kit", category: "Office Tech", image: indPower },
+];
+
+function Featured() {
+  const ref = useRef<HTMLDivElement>(null);
+  const scroll = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * (el.clientWidth * 0.85), behavior: "smooth" });
+  };
+  return (
+    <Section className="relative">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeader
+          align="left"
+          eyebrow="Featured products"
+          title={
+            <>
+              A taste of the catalog.{" "}
+              <span className="text-gradient">Thousands more in stock.</span>
+            </>
+          }
+        />
+        <div className="flex gap-2">
+          <button
+            onClick={() => scroll(-1)}
+            aria-label="Previous"
+            className="grid size-10 place-items-center rounded-md border border-border/60 text-foreground transition hover:bg-muted"
+          >
+            <ArrowRight className="size-4 rotate-180" />
+          </button>
+          <button
+            onClick={() => scroll(1)}
+            aria-label="Next"
+            className="grid size-10 place-items-center rounded-md border border-border/60 text-foreground transition hover:bg-muted"
+          >
+            <ArrowRight className="size-4" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={ref}
+        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {PRODUCTS.map((p, i) => (
+          <motion.article
+            key={p.name}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: (i % 4) * 0.05, duration: 0.5 }}
+            className="group relative w-[78vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-border/60 bg-card sm:w-[360px]"
+          >
+            <div className="relative h-56 overflow-hidden">
+              <img
+                src={p.image}
+                alt={p.name}
+                loading="lazy"
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+              <span className="absolute left-4 top-4 rounded-md bg-background/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-foreground backdrop-blur">
+                {p.brand}
+              </span>
+            </div>
+            <div className="p-6">
+              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                {p.category}
+              </div>
+              <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight">
+                {p.name}
+              </h3>
+              <a
+                href="#contact"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+              >
+                Request quote <ArrowRight className="size-3.5" />
+              </a>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- Partners & Clients ---------------- */
+const PARTNERS = [
+  "Aurelia Group", "Northbeam", "Saffron Co.", "Lumen", "Voltai", "Atlas Holdings",
+  "Maris Industrial", "Kavi Trading", "Orbit FM", "Pearl Retail", "Nest Living", "Vela Hospitality",
+];
+function Partners() {
+  return (
+    <Section className="relative">
+      <SectionHeader
+        eyebrow="Partners & clients"
+        title={
+          <>
+            Trusted by dealers,{" "}
+            <span className="text-gradient">retailers and enterprises</span>.
+          </>
+        }
+      />
+      <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/60 bg-border/60 sm:grid-cols-3 lg:grid-cols-6">
+        {PARTNERS.map((p, i) => (
+          <motion.div
+            key={p}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: (i % 6) * 0.04, duration: 0.4 }}
-            className="group grid aspect-[3/2] place-items-center rounded-2xl border border-border/60 bg-card text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-foreground hover:shadow-elegant"
+            className="group grid aspect-[3/2] place-items-center bg-card text-muted-foreground transition-colors hover:text-foreground"
           >
-            <span className="font-display text-lg font-semibold tracking-tight grayscale transition group-hover:grayscale-0">
-              {b}
+            <span className="font-display text-base font-semibold tracking-tight grayscale transition group-hover:grayscale-0 sm:text-lg">
+              {p}
             </span>
           </motion.div>
         ))}
@@ -725,85 +943,31 @@ function Brands() {
   );
 }
 
-/* ---------------- Testimonials ---------------- */
-const TESTIMONIALS = [
-  {
-    q: "Agyle ME took our Amazon UAE business from rounding-error to our second-largest channel in under a year.",
-    n: "Sara H.",
-    r: "Head of Digital, Personal Care",
-  },
-  {
-    q: "They run the channel like operators. Weekly numbers, weekly decisions, weekly compounding.",
-    n: "Imran K.",
-    r: "Founder, Home & Living",
-  },
-  {
-    q: "The distribution network is the real unlock — we went live in retail and online in the same quarter.",
-    n: "Lena M.",
-    r: "Regional GM, Beauty",
-  },
-];
-
-function Testimonials() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((p) => (p + 1) % TESTIMONIALS.length), 5500);
-    return () => clearInterval(id);
-  }, []);
+/* ---------------- Contact ---------------- */
+function Field({
+  label,
+  placeholder,
+  type = "text",
+}: {
+  label: string;
+  placeholder: string;
+  type?: string;
+}) {
   return (
-    <Section className="relative">
-      <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/10 via-card to-accent/10 p-8 sm:p-12 lg:p-16">
-        <div className="absolute inset-0 -z-10 opacity-60">
-          <img src={dubaiSkyline} alt="" className="size-full object-cover opacity-20" />
-        </div>
-        <Eyebrow>What partners say</Eyebrow>
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div className="relative min-h-[180px]">
-            <AnimatePresence mode="wait">
-              <motion.blockquote
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.5 }}
-                className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl md:text-4xl"
-              >
-                "{TESTIMONIALS[i].q}"
-                <footer className="mt-6 font-sans text-base font-normal text-muted-foreground">
-                  <span className="text-foreground">{TESTIMONIALS[i].n}</span> ·{" "}
-                  {TESTIMONIALS[i].r}
-                </footer>
-              </motion.blockquote>
-            </AnimatePresence>
-          </div>
-          <div className="glass rounded-2xl p-6">
-            <div className="flex items-center gap-1">
-              {Array.from({ length: 5 }).map((_, k) => (
-                <Star key={k} className="size-4 fill-accent text-accent" />
-              ))}
-            </div>
-            <div className="mt-3 font-display text-3xl font-semibold">4.9 / 5</div>
-            <div className="text-sm text-muted-foreground">Average partner satisfaction</div>
-            <div className="mt-6 flex gap-2">
-              {TESTIMONIALS.map((_, k) => (
-                <button
-                  key={k}
-                  aria-label={`Testimonial ${k + 1}`}
-                  onClick={() => setI(k)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    k === i ? "w-8 bg-accent" : "w-3 bg-border"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </Section>
+    <label className="block">
+      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+        {label}
+      </span>
+      <input
+        required
+        type={type}
+        placeholder={placeholder}
+        className="w-full rounded-md border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+      />
+    </label>
   );
 }
 
-/* ---------------- Contact ---------------- */
 function Contact() {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: React.FormEvent) => {
@@ -813,45 +977,35 @@ function Contact() {
   };
   return (
     <Section id="contact" className="relative">
-      <div className="grid items-stretch gap-8 lg:grid-cols-2">
-        <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/15 via-card to-accent/10 p-8 sm:p-12">
-          <Eyebrow>Let's talk</Eyebrow>
-          <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            Tell us about your brand. We'll come back with a plan.
+      <div className="grid items-stretch gap-8 lg:grid-cols-[1.1fr_1.4fr]">
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card p-8 sm:p-10">
+          <div className="absolute -right-20 -top-20 size-72 rounded-full bg-primary/20 blur-3xl" />
+          <Eyebrow>Get in touch</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Procurement, partnership or product enquiry?
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Whether you're launching in the UAE or scaling an existing channel,
-            we'll review your business and respond within one business day.
+            Tell us what you need supplied. Our team responds within one
+            business day across the UAE and GCC.
           </p>
+
           <div className="mt-10 space-y-4">
-            <div className="flex items-center gap-3 text-sm">
-              <span className="grid size-10 place-items-center rounded-xl border border-border/60 bg-background/50 text-accent">
-                <MapPin className="size-4" />
-              </span>
-              <div>
-                <div className="font-medium text-foreground">Dubai, United Arab Emirates</div>
-                <div className="text-muted-foreground">Business Bay · serving the GCC</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <span className="grid size-10 place-items-center rounded-xl border border-border/60 bg-background/50 text-accent">
-                <Mail className="size-4" />
-              </span>
-              <div className="text-foreground">hello@agyleme.com</div>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <span className="grid size-10 place-items-center rounded-xl border border-border/60 bg-background/50 text-accent">
-                <Phone className="size-4" />
-              </span>
-              <div className="text-foreground">+971 4 000 0000</div>
-            </div>
+            <ContactRow icon={MapPin} title="Dubai, United Arab Emirates" sub="Warehousing & operations across the UAE" />
+            <ContactRow icon={Phone} title="+971 4 000 0000" sub="Sales & customer support" />
+            <ContactRow icon={Mail} title="sales@agyleme.com" sub="General enquiries" />
+            <a
+              href="https://wa.me/971400000000"
+              className="mt-2 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+            >
+              <MessageCircle className="size-4" /> Chat on WhatsApp
+            </a>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-border/60">
+          <div className="mt-10 overflow-hidden rounded-xl border border-border/60">
             <iframe
               title="UAE map"
               src="https://www.openstreetmap.org/export/embed.html?bbox=55.1%2C25.05%2C55.4%2C25.30&layer=mapnik"
-              className="h-56 w-full grayscale-[0.4]"
+              className="h-56 w-full grayscale-[0.5]"
               loading="lazy"
             />
           </div>
@@ -859,29 +1013,41 @@ function Contact() {
 
         <form
           onSubmit={onSubmit}
-          className="rounded-3xl border border-border/60 bg-card p-8 shadow-elegant sm:p-10"
+          className="rounded-2xl border border-border/60 bg-card p-8 shadow-elegant sm:p-10"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Name" placeholder="Your name" />
-            <Field label="Company" placeholder="Brand or company" />
-            <Field label="Email" type="email" placeholder="you@brand.com" />
+            <Field label="Company" placeholder="Company / dealership" />
+            <Field label="Email" type="email" placeholder="you@company.com" />
             <Field label="Phone" placeholder="+971 …" />
           </div>
-          <div className="mt-4">
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
+          <label className="mt-4 block">
+            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Enquiry type
+            </span>
+            <select className="w-full rounded-md border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30">
+              <option>Wholesale / distribution</option>
+              <option>Retail partnership</option>
+              <option>Marketplace / dealer enquiry</option>
+              <option>Product information</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label className="mt-4 block">
+            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Message
-            </label>
+            </span>
             <textarea
               required
               rows={5}
-              placeholder="Tell us about your brand, channels and goals…"
-              className="w-full rounded-xl border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
+              placeholder="Tell us about your requirements, products of interest and volumes…"
+              className="w-full rounded-md border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
             />
-          </div>
+          </label>
           <motion.button
             whileTap={{ scale: 0.97 }}
             type="submit"
-            className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3.5 text-base font-medium text-primary-foreground shadow-elegant transition hover:opacity-95"
+            className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground shadow-elegant transition hover:brightness-110"
           >
             <AnimatePresence mode="wait">
               {sent ? (
@@ -902,99 +1068,111 @@ function Contact() {
                   exit={{ opacity: 0, y: -6 }}
                   className="inline-flex items-center gap-2"
                 >
-                  Send message <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+                  Submit enquiry <ArrowRight className="size-4 transition group-hover:translate-x-1" />
                 </motion.span>
               )}
             </AnimatePresence>
           </motion.button>
-
-          <a
-            href="https://wa.me/971400000000"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border/70 px-6 py-3 text-sm font-medium text-foreground transition hover:bg-muted"
-          >
-            <MessageCircle className="size-4 text-accent" /> Chat on WhatsApp
-          </a>
         </form>
       </div>
     </Section>
   );
 }
 
-function Field({
-  label,
-  placeholder,
-  type = "text",
+function ContactRow({
+  icon: Icon,
+  title,
+  sub,
 }: {
-  label: string;
-  placeholder: string;
-  type?: string;
+  icon: typeof MapPin;
+  title: string;
+  sub: string;
 }) {
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
-        {label}
+    <div className="flex items-center gap-3 text-sm">
+      <span className="grid size-10 place-items-center rounded-md border border-border/60 bg-background/50 text-primary">
+        <Icon className="size-4" />
       </span>
-      <input
-        required
-        type={type}
-        placeholder={placeholder}
-        className="w-full rounded-xl border border-border/70 bg-background px-4 py-3 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30"
-      />
-    </label>
+      <div>
+        <div className="font-medium text-foreground">{title}</div>
+        <div className="text-muted-foreground">{sub}</div>
+      </div>
+    </div>
   );
 }
 
 /* ---------------- Footer ---------------- */
+function FooterCol({ title, links }: { title: string; links: string[] }) {
+  return (
+    <div>
+      <div className="mb-3 text-sm font-semibold">{title}</div>
+      <ul className="space-y-2 text-sm text-muted-foreground">
+        {links.map((l) => (
+          <li key={l}>
+            <a href="#" className="transition hover:text-foreground">
+              {l}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="relative border-t border-border/60 bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <a href="#" className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-elegant">
-                <span className="font-display text-sm font-bold">A</span>
+            <a href="#" className="flex items-center gap-2.5">
+              <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground shadow-elegant">
+                <span className="font-display text-base font-bold">A</span>
               </span>
-              <span className="font-display text-lg font-semibold tracking-tight">
-                Agyle<span className="text-accent">.</span>ME
-              </span>
+              <div className="leading-tight">
+                <div className="font-display text-base font-semibold tracking-wide">
+                  AGYLE<span className="text-primary"> ME</span>
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  General Trading LLC
+                </div>
+              </div>
             </a>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              UAE-based e-commerce distribution and marketplace growth partner
-              for ambitious brands.
+              Agyle Middle East General Trading LLC — UAE distributor of
+              world-class tools, welding, office, school and household brands.
             </p>
           </div>
+          <FooterCol title="Brands" links={["DELI", "ESAB", "TRAMONTINA", "DELUX", "SUPER DEAL"]} />
           <FooterCol
-            title="Services"
-            links={["Amazon Management", "Noon Management", "Distribution", "Fulfillment", "PPC & Ads"]}
-          />
-          <FooterCol
-            title="Company"
-            links={["About", "Work", "Process", "Careers", "Contact"]}
+            title="Categories"
+            links={["Power Tools", "Welding", "Office Supplies", "Kitchenware", "Safe Boxes"]}
           />
           <div>
-            <div className="mb-3 text-sm font-semibold">Newsletter</div>
-            <p className="mb-3 text-sm text-muted-foreground">
-              UAE marketplace insights, once a month. No spam.
-            </p>
+            <div className="mb-3 text-sm font-semibold">Get in touch</div>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>Dubai, United Arab Emirates</li>
+              <li>sales@agyleme.com</li>
+              <li>+971 4 000 0000</li>
+            </ul>
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex overflow-hidden rounded-xl border border-border/70 bg-background"
+              className="mt-4 flex overflow-hidden rounded-md border border-border/70 bg-background"
             >
               <input
                 type="email"
                 required
-                placeholder="you@brand.com"
+                placeholder="Newsletter email"
                 className="flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
               />
-              <button className="bg-gradient-to-r from-primary to-accent px-4 text-sm font-medium text-primary-foreground">
+              <button className="bg-primary px-4 text-sm font-semibold text-primary-foreground">
                 Join
               </button>
             </form>
           </div>
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <div>© {new Date().getFullYear()} Agyle ME. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} Agyle Middle East General Trading LLC. All rights reserved.</div>
           <div className="flex gap-5">
             <a href="#" className="hover:text-foreground">Privacy</a>
             <a href="#" className="hover:text-foreground">Terms</a>
@@ -1006,22 +1184,7 @@ function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: string[] }) {
-  return (
-    <div>
-      <div className="mb-3 text-sm font-semibold">{title}</div>
-      <ul className="space-y-2 text-sm text-muted-foreground">
-        {links.map((l) => (
-          <li key={l}>
-            <a href="#" className="transition hover:text-foreground">{l}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ---------------- Floating buttons ---------------- */
+/* ---------------- Floating actions ---------------- */
 function FloatingActions() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -1080,11 +1243,11 @@ function LoadingOverlay() {
             transition={{ duration: 0.5 }}
             className="flex items-center gap-3"
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
+            <span className="grid size-10 place-items-center rounded-md bg-primary text-primary-foreground">
               <span className="font-display text-base font-bold">A</span>
             </span>
-            <span className="font-display text-xl font-semibold tracking-tight">
-              Agyle<span className="text-accent">.</span>ME
+            <span className="font-display text-xl font-semibold tracking-wide">
+              AGYLE<span className="text-primary"> ME</span>
             </span>
           </motion.div>
         </motion.div>
@@ -1095,21 +1258,20 @@ function LoadingOverlay() {
 
 /* ---------------- Page ---------------- */
 function AgylePage() {
-  const { dark, toggle } = useTheme();
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <LoadingOverlay />
-      <Navbar dark={dark} onToggle={toggle} />
+      <Navbar />
       <main>
         <Hero />
-        <TrustedBy />
-        <Stats />
-        <Services />
-        <WhyChoose />
-        <SuccessStories />
-        <Process />
-        <Brands />
-        <Testimonials />
+        <CompanyOverview />
+        <BrandsSection />
+        <Categories />
+        <Marketplaces />
+        <WhySection />
+        <Industries />
+        <Featured />
+        <Partners />
         <Contact />
       </main>
       <Footer />
