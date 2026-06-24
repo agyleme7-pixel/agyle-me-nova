@@ -990,126 +990,6 @@ function ContactRow({
   );
 }
 
-/* ---------------- Footer ---------------- */
-function FooterCol({ title, links }: { title: string; links: string[] }) {
-  return (
-    <div>
-      <div className="mb-3 text-sm font-semibold">{title}</div>
-      <ul className="space-y-2 text-sm text-muted-foreground">
-        {links.map((l) => (
-          <li key={l}>
-            <a href="#" className="transition hover:text-foreground">
-              {l}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="relative border-t border-border/60 bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
-            <a href="#" className="flex items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground shadow-elegant">
-                <span className="font-display text-base font-bold">A</span>
-              </span>
-              <div className="leading-tight">
-                <div className="font-display text-base font-semibold tracking-wide">
-                  AGYLE<span className="text-primary"> ME</span>
-                </div>
-                <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  General Trading LLC
-                </div>
-              </div>
-            </a>
-            <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Agyle Middle East General Trading LLC — UAE distributor of
-              world-class tools, welding, office, school and household brands.
-            </p>
-          </div>
-          <FooterCol title="Brands" links={["DELI", "ESAB", "TRAMONTINA", "DELUX", "SUPER DEAL"]} />
-          <FooterCol
-            title="Categories"
-            links={["Power Tools", "Welding", "Office Supplies", "Kitchenware", "Safe Boxes"]}
-          />
-          <div>
-            <div className="mb-3 text-sm font-semibold">Get in touch</div>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Dubai, United Arab Emirates</li>
-              <li>sales@agyleme.com</li>
-              <li>+971 4 000 0000</li>
-            </ul>
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mt-4 flex overflow-hidden rounded-md border border-border/70 bg-background"
-            >
-              <input
-                type="email"
-                required
-                placeholder="Newsletter email"
-                className="flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
-              />
-              <button className="bg-primary px-4 text-sm font-semibold text-primary-foreground">
-                Join
-              </button>
-            </form>
-          </div>
-        </div>
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <div>© {new Date().getFullYear()} Agyle Middle East General Trading LLC. All rights reserved.</div>
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-foreground">Privacy</a>
-            <a href="#" className="hover:text-foreground">Terms</a>
-            <a href="#" className="hover:text-foreground">Cookies</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-/* ---------------- Floating actions ---------------- */
-function FloatingActions() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const on = () => setShow(window.scrollY > 600);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  return (
-    <>
-      <a
-        href="https://wa.me/971400000000"
-        aria-label="WhatsApp"
-        className="fixed bottom-6 right-6 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-elegant transition hover:scale-105"
-      >
-        <MessageCircle className="size-6" />
-        <span className="absolute -inset-1 -z-10 rounded-full bg-[#25D366]/40 blur animate-pulse-glow" />
-      </a>
-      <AnimatePresence>
-        {show && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Back to top"
-            className="fixed bottom-24 right-6 z-40 grid size-11 place-items-center rounded-full border border-border/70 bg-background/80 text-foreground backdrop-blur transition hover:bg-muted"
-          >
-            <ArrowUp className="size-5" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </>
-  );
-}
-
 /* ---------------- Loading overlay ---------------- */
 function LoadingOverlay() {
   const [done, setDone] = useState(false);
@@ -1150,7 +1030,7 @@ function AgylePage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <LoadingOverlay />
-      <Navbar />
+      <SiteHeader />
       <main>
         <Hero />
         <CompanyOverview />
@@ -1163,7 +1043,7 @@ function AgylePage() {
         <Partners />
         <Contact />
       </main>
-      <Footer />
+      <SiteFooter />
       <FloatingActions />
     </div>
   );
