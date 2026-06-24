@@ -77,28 +77,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Agyle ME — Powering E-Commerce Growth Across the UAE" },
+      { title: "Agyle ME — UAE Distributor of Tools, Welding, Office & Home Brands" },
       {
         name: "description",
         content:
-          "Agyle ME helps brands scale on Amazon, Noon, Carrefour and leading UAE marketplaces through distribution, marketplace management, fulfillment and growth strategy.",
+          "Agyle Middle East General Trading LLC — UAE distributor and importer of DELI, ESAB, TRAMONTINA, DELUX and SUPER DEAL. Power tools, welding, office, school and household products across the UAE and GCC.",
       },
       { name: "author", content: "Agyle ME" },
-      { property: "og:title", content: "Agyle ME — Powering E-Commerce Growth Across the UAE" },
+      { property: "og:title", content: "Agyle ME — UAE Trading, Import & Distribution" },
       {
         property: "og:description",
         content:
-          "Distribution, marketplace management and growth for ambitious brands selling in the UAE.",
+          "Authorized UAE distributor of world-class tools, welding, office and household brands — supplying retailers, wholesalers, dealers and marketplaces.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Agyle ME — Powering E-Commerce Growth Across the UAE" },
-      { name: "description", content: "Agyle ME Elevate is a premium UAE e-commerce and distribution website redesign." },
-      { property: "og:description", content: "Agyle ME Elevate is a premium UAE e-commerce and distribution website redesign." },
-      { name: "twitter:description", content: "Agyle ME Elevate is a premium UAE e-commerce and distribution website redesign." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a597cf6f-797b-4c4d-822f-d20b03716aa6/id-preview-70fff4e4--1832ac1b-af0b-4e52-a1f3-91d7438bfc82.lovable.app-1782217640229.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a597cf6f-797b-4c4d-822f-d20b03716aa6/id-preview-70fff4e4--1832ac1b-af0b-4e52-a1f3-91d7438bfc82.lovable.app-1782217640229.png" },
+      { name: "twitter:title", content: "Agyle ME — UAE Trading, Import & Distribution" },
+      {
+        name: "twitter:description",
+        content:
+          "UAE distributor of DELI, ESAB, TRAMONTINA, DELUX and SUPER DEAL — tools, welding, office, kitchen and household products.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
