@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
@@ -12,7 +12,6 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  ArrowUp,
   Wrench,
   Hammer,
   Flame,
@@ -21,7 +20,6 @@ import {
   ShieldCheck,
   Utensils,
   Factory,
-  Building2,
   HardHat,
   Briefcase,
   Hotel,
@@ -36,13 +34,12 @@ import {
   MapPin,
   MessageCircle,
   Check,
-  Menu,
-  X,
 } from "lucide-react";
 import heroTools from "@/assets/hero-tools.jpg";
 import indPower from "@/assets/industry-power.jpg";
 import indWelding from "@/assets/industry-welding.jpg";
 import indKitchen from "@/assets/industry-kitchen.jpg";
+import { SiteHeader, SiteFooter, FloatingActions } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/")({
   head: () => ({
